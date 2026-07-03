@@ -1,0 +1,306 @@
+.queue-page {
+  min-height: 100vh;
+  padding: 32px;
+  background:
+    radial-gradient(circle at top left, rgba(22, 119, 255, 0.12), transparent 35%),
+    linear-gradient(135deg, #f4f7fb 0%, #eef4ff 100%);
+}
+
+.queue-wrapper {
+  width: 100%;
+}
+
+.queue-header {
+  text-align: center;
+  animation: fadeDown 0.7s ease;
+}
+
+.queue-title {
+  margin-bottom: 0 !important;
+  font-weight: 800 !important;
+  letter-spacing: -1px;
+}
+
+.queue-subtitle {
+  color: #6b7280;
+  font-size: 16px;
+}
+
+.loading-card,
+.main-card,
+.list-card {
+  border-radius: 20px !important;
+  border: none !important;
+  box-shadow: 0 14px 35px rgba(15, 23, 42, 0.08);
+}
+
+.main-card {
+  position: relative;
+  text-align: center;
+  min-height: 280px;
+  overflow: hidden;
+  transition: all 0.35s ease;
+  animation: scaleIn 0.65s ease;
+}
+.main-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 22px 45px rgba(15, 23, 42, 0.14);
+}
+
+.inside-card {
+  background: linear-gradient(180deg, #ffffff, #f5f9ff) !important;
+}
+
+.next-card {
+  background: linear-gradient(180deg, #ffffff, #fff8ef) !important;
+}
+
+.card-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #64748b;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.queue-number {
+  font-size: 92px !important;
+  margin: 10px 0 !important;
+  font-weight: 900 !important;
+  line-height: 1 !important;
+  animation: popNumber 0.55s ease;
+}
+
+.queue-number.blue {
+  color: #1677ff !important;
+  text-shadow: 0 8px 24px rgba(22, 119, 255, 0.25);
+}
+
+.queue-number.orange {
+  color: #fa8c16 !important;
+  text-shadow: 0 8px 24px rgba(250, 140, 22, 0.25);
+}
+
+.patient-name {
+  margin-bottom: 8px !important;
+  font-weight: 700 !important;
+}
+
+.status-tag {
+  padding: 5px 14px !important;
+  border-radius: 999px !important;
+  font-size: 14px !important;
+}
+
+.pulse-tag {
+  animation: pulse 1.6s infinite;
+}
+
+.list-card {
+  animation: fadeUp 0.75s ease;
+}
+
+.queue-list {
+  width: 100%;
+}
+
+.queue-item {
+  border-radius: 16px !important;
+  border: 1px solid #eef2f7 !important;
+  opacity: 0;
+  animation: slideItem 0.45s ease forwards;
+  transition: all 0.25s ease;
+}
+
+.queue-item:hover {
+  transform: translateX(6px);
+  box-shadow: 0 10px 26px rgba(15, 23, 42, 0.1);
+}
+
+.done-item {
+  background: linear-gradient(90deg, #ffffff, #f3fff8) !important;
+}
+
+.small-queue-no {
+  margin: 0 !important;
+  font-weight: 800 !important;
+}
+
+.fade-up {
+  animation: fadeUp 0.55s ease;
+}
+
+@keyframes fadeDown {
+  from {
+    opacity: 0;
+    transform: translateY(-18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes popNumber {
+  0% {
+    opacity: 0;
+    transform: scale(0.82);
+  }
+  70% {
+    transform: scale(1.06);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes slideItem {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(22, 119, 255, 0.35);
+  }
+  70% {
+    box-shadow: 0 0 0 10px rgba(22, 119, 255, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(22, 119, 255, 0);
+  }
+}
+
+@media (max-width: 768px) {
+  .queue-page {
+    padding: 18px;
+  }
+
+  .queue-number {
+    font-size: 68px !important;
+  }
+}
+
+.main-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    120deg,
+    transparent,
+    rgba(255, 255, 255, 0.55),
+    transparent
+  );
+  transform: translateX(-100%);
+  animation: shimmer 3s infinite;
+}
+
+.main-card .ant-card-body {
+  position: relative;
+  z-index: 1;
+}
+
+.queue-number {
+  animation: popNumber 0.55s ease, floatNumber 2.8s ease-in-out infinite;
+}
+
+.queue-item {
+  position: relative;
+  overflow: hidden;
+}
+
+.queue-item::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 14px;
+  bottom: 14px;
+  width: 5px;
+  border-radius: 99px;
+  background: #1677ff;
+}
+
+.done-item::before {
+  background: #52c41a;
+}
+
+.queue-item:hover {
+  transform: translateX(8px) scale(1.01);
+}
+
+.status-tag {
+  animation: softBounce 1.8s ease-in-out infinite;
+}
+
+.list-card .ant-card-head-title {
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.list-card {
+  transition: all 0.35s ease;
+}
+
+.list-card:hover {
+  transform: translateY(-4px);
+}
+
+@keyframes shimmer {
+  0% {
+    transform: translateX(-120%);
+  }
+  45%,
+  100% {
+    transform: translateX(120%);
+  }
+}
+
+@keyframes floatNumber {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes softBounce {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-2px);
+  }
+}
